@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sintaxis científica: la intransitividad bajo el microscopio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700&family=Playfair+Display:ital,wght=0,600;0,700;0,800;1,600&family=Fira+Code:wght=400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        academy: {
+                            creme: '#FAF6F0',
+                            paper: '#FFFDFB',
+                            charcoal: '#2C2520',
+                            crimson: '#8C2D19',
+                            crimsonLight: '#F5E6E3',
+                            gold: '#C49A45',
+                            sage: '#607264',
+                            slate: '#F0EAE1'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para animaciones 3D en las tarjetas giratorias */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-academy-creme text-academy-charcoal font-sans antialiased selection:bg-academy-crimson selection:text-white min-h-screen flex flex-col">
+
+    <!-- Cabecera institucional -->
+    <header class="border-b border-academy-slate bg-academy-paper/80 backdrop-blur sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <span class="p-2.5 bg-academy-crimson text-white rounded-lg shadow-md shadow-academy-crimson/20">
+                    <i class="fa-solid fa-microscope text-xl"></i>
+                </span>
+                <div>
+                    <h1 class="font-serif font-bold text-xl sm:text-2xl text-academy-crimson leading-tight">Sintaxis científica</h1>
+                    <p class="text-xs text-academy-charcoal/60 tracking-wider font-semibold">1.º de bachillerato • ngle rae</p>
+                </div>
+            </div>
+            <!-- Navegación principal estilo pestañas académicas -->
+            <nav class="flex flex-wrap gap-1 bg-academy-slate/50 p-1 rounded-xl justify-center">
+                <a href="#teoria" class="px-4 py-2 text-sm font-medium rounded-lg bg-academy-paper text-academy-crimson shadow-sm transition-all duration-200" id="nav-teoria" onclick="switchMainTab('teoria')">
+                    <i class="fa-solid fa-book-open mr-1.5"></i>Marco teórico
+                </a>
+                <a href="#esquema" class="px-4 py-2 text-sm font-medium rounded-lg text-academy-charcoal/70 hover:text-academy-crimson transition-all duration-200" id="nav-esquema" onclick="switchMainTab('esquema')">
+                    <i class="fa-solid fa-diagram-project mr-1.5"></i>Estructura profunda
+                </a>
+                <a href="#diagnostico" class="px-4 py-2 text-sm font-medium rounded-lg text-academy-charcoal/70 hover:text-academy-crimson transition-all duration-200" id="nav-diagnostico" onclick="switchMainTab('diagnostico')">
+                    <i class="fa-solid fa-square-check mr-1.5"></i>Batería de pruebas
+                </a>
+                <a href="#practica" class="px-4 py-2 text-sm font-medium rounded-lg text-academy-charcoal/70 hover:text-academy-crimson transition-all duration-200" id="nav-practica" onclick="switchMainTab('practica')">
+                    <i class="fa-solid fa-vial mr-1.5"></i>Laboratorio de práctica
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero sección de bienvenida -->
+    <section class="relative py-12 md:py-16 bg-gradient-to-b from-academy-paper to-academy-creme border-b border-academy-slate overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#8c2d19_1.5px,transparent_1.5px)] [background-size:24px_24px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-3xl mx-auto text-center space-y-6">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-academy-crimsonLight text-academy-crimson border border-academy-crimson/10 tracking-wide">
+                    <i class="fa-solid fa-graduation-cap"></i> Material de consulta científica para el aula
+                </span>
+                <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-academy-charcoal leading-tight">
+                    La gran división de la <span class="text-academy-crimson underline decoration-academy-gold/40 decoration-wavy">intransitividad</span>
+                </h2>
+                <p class="text-lg sm:text-xl text-academy-charcoal/80 font-normal leading-relaxed">
+                    Sistematización de la sintaxis inacusativa e inergativa para transformar la intuición del hablante en un razonamiento lógico y empírico impecable.
+                </p>
+                <div class="pt-4 flex flex-wrap justify-center gap-4">
+                    <button onclick="switchMainTab('practica')" class="px-6 py-3 bg-academy-crimson hover:bg-academy-crimson/95 text-white font-semibold rounded-xl shadow-lg shadow-academy-crimson/15 transition-all duration-200 flex items-center gap-2">
+                        Comenzar la práctica <i class="fa-solid fa-circle-arrow-right"></i>
+                    </button>
+                    <button onclick="switchMainTab('esquema')" class="px-6 py-3 bg-academy-paper hover:bg-academy-slate/40 text-academy-charcoal font-semibold rounded-xl border border-academy-slate transition-all duration-200 flex items-center gap-2">
+                        Ver estructura profunda
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido principal -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Contenedor de pestaña: Marco teórico -->
+        <section id="tab-teoria" class="space-y-12">
+            <!-- Introducción a la intransitividad -->
+            <div class="grid md:grid-cols-2 gap-8 items-stretch">
+                <!-- Tarjeta inacusativos -->
+                <div class="bg-academy-paper rounded-2xl border border-academy-slate p-6 sm:p-8 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow duration-300">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3.5 py-1 text-xs font-bold tracking-wide bg-red-100 text-academy-crimson rounded-full">Inacusativos</span>
+                            <span class="text-xs text-academy-charcoal/40 font-mono">Argumento interno</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-academy-charcoal">El sujeto que procede del objeto</h3>
+                        <p class="text-academy-charcoal/70 leading-relaxed text-sm">
+                            Los verbos inacusativos proyectan un único argumento que semánticamente se comporta como un objeto (<em>tema</em>, <em>paciente</em> o <em>estímulo</em>). Su sujeto sintáctico se genera en el interior del sintagma verbal en la estructura profunda y se promueve a sujeto para recibir caso.
+                        </p>
+                        <!-- Clasificación rápida -->
+                        <div class="bg-academy-creme/50 p-4 rounded-xl border border-academy-slate/30 space-y-2">
+                            <span class="text-xs font-bold text-academy-crimson tracking-wide block">Subclases principales:</span>
+                            <ul class="text-xs space-y-1.5 text-academy-charcoal/80">
+                                <li><strong class="text-academy-charcoal font-semibold">Eventivos (puros/télicos):</strong> Exigen un cambio de estado resultativo. <span class="example-text">Morir, nacer, llegar, caer.</span></li>
+                                <li><strong class="text-academy-charcoal font-semibold">Estativos (relacionales/de estado):</strong> Atélicos, describen relaciones duraderas. <span class="example-text">Existir, bastar, caber, tocar (de asignación).</span></li>
+                                <li><strong class="text-academy-charcoal font-semibold">De afección física/psíquica:</strong> Seleccionan dativo experimentado. <span class="example-text">Gustar, doler, encantar.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta inergativos -->
+                <div class="bg-academy-paper rounded-2xl border border-academy-slate p-6 sm:p-8 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow duration-300">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3.5 py-1 text-xs font-bold tracking-wide bg-amber-100 text-amber-800 rounded-full">Inergativos</span>
+                            <span class="text-xs text-academy-charcoal/40 font-mono">Argumento externo</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-academy-charcoal">La voluntad o causa del único argumento</h3>
+                        <p class="text-academy-charcoal/70 leading-relaxed text-sm">
+                            Los verbos inergativos proyectan un único argumento que se origina fuera del sintagma verbal: un <em>agente</em> (para acciones voluntarias) o un <em>experimentador</em> (para procesos fisiológicos de causa interna).
+                        </p>
+                        <!-- Clasificación rápida -->
+                        <div class="bg-academy-creme/50 p-4 rounded-xl border border-academy-slate/30 space-y-2">
+                            <span class="text-xs font-bold text-amber-800 tracking-wide block">Subclases principales:</span>
+                            <ul class="text-xs space-y-1.5 text-academy-charcoal/80">
+                                <li><strong class="text-academy-charcoal font-semibold">De acción voluntaria:</strong> El sujeto (agente) decide y controla la acción. <span class="example-text">Trabajar, hablar, sonreír, patinar.</span></li>
+                                <li><strong class="text-academy-charcoal font-semibold">Fisiológicos involuntarios:</strong> El sujeto (experimentador) sufre procesos físicos corporales de causa interna. <span class="example-text">Bostezar, toser, estornudar.</span></li>
+                                <li><strong class="text-academy-charcoal font-semibold">De emisión física/manera de movimiento:</strong> Emisión de sonido, luz o desplazamiento sin meta. <span class="example-text">Brillar, ladrar, correr, nadar.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección interactiva: Anatomía de los papeles temáticos -->
+            <div class="bg-academy-paper rounded-2xl border border-academy-slate p-6 sm:p-8 shadow-sm space-y-6">
+                <div class="flex items-center gap-3 border-b border-academy-slate pb-4">
+                    <span class="p-2 bg-academy-crimsonLight text-academy-crimson rounded-lg">
+                        <i class="fa-solid fa-tags text-lg"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-academy-charcoal">La anatomía de los papeles temáticos</h3>
+                        <p class="text-xs text-academy-charcoal/50">La correspondencia entre la semántica del evento y la función de sujeto</p>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Papeles en inergativos de emisión -->
+                    <div class="border border-academy-slate rounded-xl p-5 bg-academy-creme/10 space-y-3">
+                        <span class="text-[10px] font-bold text-academy-crimson tracking-wider block uppercase">El sujeto de inergativos de emisión física (brillar, ladrar, eyacular)</span>
+                        <h4 class="font-serif text-lg font-bold text-academy-charcoal">Fuente, origen o causa interna</h4>
+                        <p class="text-xs text-academy-charcoal/70 leading-relaxed">
+                            En oraciones como <em>Las estrellas brillan</em>, <em>El perro ladra</em> o <em>El paciente eyaculó</em>, el sujeto emite luz, sonido o sustancia física de forma inherente. Se clasifica científicamente como:
+                        </p>
+                        <ul class="text-[11px] text-academy-charcoal/80 space-y-1 list-disc pl-4">
+                            <li><strong>Fuente / origen:</strong> El punto o emisor del que emana la luz, el sonido o la sustancia orgánica.</li>
+                            <li><strong>Causa interna:</strong> El evento se produce por propiedades físicas o biológicas inherentes al propio sujeto.</li>
+                            <li><strong>¿Por qué no es un tema?</strong> No sufre un cambio de estado externo provocado por otro elemento (como en <em>La nieve se derrite</em>); el sujeto mismo proyecta la emisión.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Papeles en inacusativos eventivos -->
+                    <div class="border border-academy-slate rounded-xl p-5 bg-academy-creme/10 space-y-3">
+                        <span class="text-[10px] font-bold text-academy-crimson tracking-wider block uppercase">Inacusativos eventivos (morir, llegar)</span>
+                        <h4 class="font-serif text-lg font-bold text-academy-charcoal">Tema o paciente de cambio</h4>
+                        <p class="text-xs text-academy-charcoal/70 leading-relaxed">
+                            En los verbos dinámicos y télicos que implican un cambio físico, geográfico o existencial, el sujeto experimenta obligatoriamente una transición:
+                        </p>
+                        <ul class="text-[11px] text-academy-charcoal/80 space-y-1 list-disc pl-4">
+                            <li><strong>Tema de cambio de estado:</strong> En <em>La nieve se derrite</em>, la nieve sufre el cambio de sólido a líquido.</li>
+                            <li><strong>Tema de cambio de ubicación:</strong> En <em>El tren llegó</em>, el tren experimenta un cambio espacial.</li>
+                            <li>El sujeto acumula el proceso en un estado resultante final.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Papeles en inacusativos de afección o estativos -->
+                    <div class="border border-academy-slate rounded-xl p-5 bg-academy-creme/10 space-y-3">
+                        <span class="text-[10px] font-bold text-academy-crimson tracking-wider block uppercase">Inacusativos estativos (gustar, tocar)</span>
+                        <h4 class="font-serif text-lg font-bold text-academy-charcoal">Estímulo o tema existencial</h4>
+                        <p class="text-xs text-academy-charcoal/70 leading-relaxed">
+                            Al tratarse de verbos atélicos que no expresan cambios dinámicos, el sujeto asume funciones puramente relacionales o desencadenantes:
+                        </p>
+                        <ul class="text-[11px] text-academy-charcoal/80 space-y-1 list-disc pl-4">
+                            <li><strong>Estímulo (tipo gustar):</strong> En <em>Me gusta el frío</em>, el sujeto es el estímulo desencadenante de la afección psíquica.</li>
+                            <li><strong>Experimentador (CI):</strong> El pronombre de dativo (<em>me</em>) es quien experimenta en su mente o cuerpo la sensación.</li>
+                            <li><strong>Tema (relacionales/existenciales):</strong> En <em>Faltan macarrones</em> o <em>El premio le toca a ella</em>, el sujeto es la entidad cuya medida, cabida o asignación se asevera.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fenómeno de transitivización -->
+            <div class="bg-academy-paper rounded-2xl border border-academy-slate p-6 sm:p-8 shadow-sm space-y-6">
+                <div class="flex items-center gap-3 border-b border-academy-slate pb-4">
+                    <span class="p-2 bg-academy-crimsonLight text-academy-crimson rounded-lg">
+                        <i class="fa-solid fa-arrows-spin text-lg"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-academy-charcoal">El mecanismo de transitivización activa</h3>
+                        <p class="text-xs text-academy-charcoal/50">Cómo los inergativos incorporan un complemento directo (CD)</p>
+                    </div>
+                </div>
+                <p class="text-sm text-academy-charcoal/80 leading-relaxed">
+                    Aunque los verbos inergativos son intransitivos puros por naturaleza, el sistema gramatical del español posee mecanismos precisos para proyectar un argumento de tipo tema en la posición sintáctica de <strong>complemento directo (CD)</strong>. Explora las cuatro vías reguladas por la ngle:
+                </p>
+
+                <!-- Acordeón interactivo de transitivización -->
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="border border-academy-slate rounded-xl p-4 bg-academy-creme/30 hover:bg-academy-creme/50 transition-colors cursor-pointer" onclick="toggleTransitivization(1)">
+                        <div class="flex justify-between items-center font-semibold text-academy-charcoal">
+                            <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-academy-crimson text-white text-xs flex items-center justify-center font-mono">a</span> Objeto cognado o tautológico</span>
+                            <i id="trans-arrow-1" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                        </div>
+                        <div id="trans-desc-1" class="hidden mt-3 text-xs text-academy-charcoal/70 space-y-2 border-t border-academy-slate/55 pt-3">
+                            <p>El CD repite la raíz léxica del verbo o comparte estrechamente sus rasgos semánticos inherentes, generalmente modificado por un adjetivo.</p>
+                            <p class="font-mono bg-academy-paper p-2 rounded border border-academy-slate text-academy-crimson">
+                                <em>Dormir un sueño reparador</em><br>
+                                <em>Llorar lágrimas amargas</em>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="border border-academy-slate rounded-xl p-4 bg-academy-creme/30 hover:bg-academy-creme/50 transition-colors cursor-pointer" onclick="toggleTransitivization(2)">
+                        <div class="flex justify-between items-center font-semibold text-academy-charcoal">
+                            <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-academy-crimson text-white text-xs flex items-center justify-center font-mono">b</span> Trayecto o extensión de movimiento</span>
+                            <i id="trans-arrow-2" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                        </div>
+                        <div id="trans-desc-2" class="hidden mt-3 text-xs text-academy-charcoal/70 space-y-2 border-t border-academy-slate/55 pt-3">
+                            <p>Ocurre con verbos de movimiento continuo. La distancia recorrida o el camino se proyecta en la posición de CD y admite pronominalización (*lo/la*).</p>
+                            <p class="font-mono bg-academy-paper p-2 rounded border border-academy-slate text-academy-crimson">
+                                <em>Correr los cien metros lisos</em> (➔ Los corrió)<br>
+                                <em>Nadar el canal de la Mancha</em> (➔ Lo nadó)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="border border-academy-slate rounded-xl p-4 bg-academy-creme/30 hover:bg-academy-creme/50 transition-colors cursor-pointer" onclick="toggleTransitivization(3)">
+                        <div class="flex justify-between items-center font-semibold text-academy-charcoal">
+                            <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-academy-crimson text-white text-xs flex items-center justify-center font-mono">c</span> Causativización inducida</span>
+                            <i id="trans-arrow-3" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                        </div>
+                        <div id="trans-desc-3" class="hidden mt-3 text-xs text-academy-charcoal/70 space-y-2 border-t border-academy-slate/55 pt-3">
+                            <p>El sujeto actúa como causante externo de que otro elemento realice el evento. El ejecutor (sujeto en la versión intransitiva) se convierte en el CD.</p>
+                            <p class="font-mono bg-academy-paper p-2 rounded border border-academy-slate text-academy-crimson">
+                                <em>El jinete corre el caballo</em> (➔ Lo corre)<br>
+                                <em>La niña vuela la cometa</em> (➔ La vuela)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="border border-academy-slate rounded-xl p-4 bg-academy-creme/30 hover:bg-academy-creme/50 transition-colors cursor-pointer" onclick="toggleTransitivization(4)">
+                        <div class="flex justify-between items-center font-semibold text-academy-charcoal">
+                            <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-academy-crimson text-white text-xs flex items-center justify-center font-mono">d</span> Objeto de afección o contenido</span>
+                            <i id="trans-arrow-4" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                        </div>
+                        <div id="trans-desc-4" class="hidden mt-3 text-xs text-academy-charcoal/70 space-y-2 border-t border-academy-slate/55 pt-3">
+                            <p>Verbos de emisión o proceso corporal asumen un CD que denota la causa del sentimiento o el estímulo que se combate o produce.</p>
+                            <p class="font-mono bg-academy-paper p-2 rounded border border-academy-slate text-academy-crimson">
+                                <em>El viudo llora la pérdida de su esposa</em> (➔ La llora)<br>
+                                <em>La afición gritó el gol con fuerza</em> (➔ Lo gritó)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contenedor de pestaña: Estructura profunda -->
+        <section id="tab-esquema" class="hidden space-y-8">
+            <div class="bg-academy-paper rounded-2xl border border-academy-slate p-6 sm:p-8 shadow-sm space-y-6">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <h3 class="font-serif text-3xl font-bold text-academy-charcoal">La estructura argumental profunda</h3>
+                    <p class="text-sm text-academy-charcoal/70">
+                        Visualización sintáctica de la proyección de argumentos. Selecciona un tipo de verbo para contrastar cómo se comportan en la estructura subyacente.
+                    </p>
+                </div>
+
+                <!-- Botones de selección de diagrama -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button id="btn-diag-inacusativo" class="px-5 py-2.5 bg-academy-crimson text-white font-semibold rounded-xl text-sm transition-all duration-200 flex items-center gap-2 shadow-md shadow-academy-crimson/10" onclick="switchDiagram('inacusativo')">
+                        <i class="fa-solid fa-circle-down"></i> Inacusativos (argumento interno)
+                    </button>
+                    <button id="btn-diag-inergativo" class="px-5 py-2.5 bg-academy-slate text-academy-charcoal hover:bg-academy-slate/80 font-semibold rounded-xl text-sm transition-all duration-200 flex items-center gap-2" onclick="switchDiagram('inergativo')">
+                        <i class="fa-solid fa-circle-up"></i> Inergativos (argumento externo)
+                    </button>
+                </div>
+
+                <!-- Contenedor del diagrama -->
+                <div class="border border-academy-slate rounded-xl p-6 bg-academy-creme/20 flex flex-col md:flex-row gap-8 items-center justify-center min-h-[450px]">
+                    <!-- Render dinámico del diagrama en SVG -->
+                    <div id="diagram-svg-container" class="w-full max-w-[500px]">
+                        <!-- El SVG es insertado dinámicamente mediante JS -->
+                    </div>
+
+                    <!-- Panel explicativo del elemento seleccionado -->
+                    <div class="w-full md:max-w-[400px] bg-academy-paper p-6 rounded-xl border border-academy-slate/80 shadow-inner space-y-4 flex flex-col justify-between h-full">
+                        <div class="space-y-3">
+                            <span class="text-xs tracking-wider font-bold text-academy-gold" id="diag-panel-badge">Inacusativo (interno)</span>
+                            <h4 class="font-serif text-xl font-bold text-academy-charcoal mt-1" id="diag-panel-title">Estructura inacusativa</h4>
+                            <p class="text-xs text-academy-charcoal/80 leading-relaxed" id="diag-panel-text">
+                                El verbo inacusativo (ej. <em>morir</em> o <em>entrar</em>) carece de un sujeto agente original. Su argumento único se genera dentro del sintagma verbal (SV) en la posición de objeto (tema). Desde ahí, al no poder recibir caso acusativo en esa posición, es obligado a ascender a la posición de sujeto en el nivel de la oración o sintagma de flexión (SF) para concordar con el verbo.
+                            </p>
+                            <!-- Miniglosario aclaratorio para bachillerato -->
+                            <div class="border-t border-academy-slate pt-3 space-y-1.5">
+                                <span class="text-[10px] font-bold text-academy-charcoal/50 uppercase tracking-wider block">Glosario de términos científicos:</span>
+                                <div class="text-[11px] text-academy-charcoal/70 space-y-1">
+                                    <p><strong>• SF (Sintagma de Flexión):</strong> Representa el nivel oracional donde el sujeto y el predicado se unen, y el verbo recibe tiempo y concordancia.</p>
+                                    <p><strong>• SV (Sintagma Verbal):</strong> El predicado básico donde nacen el verbo y sus complementos.</p>
+                                    <p><strong>• tᵢ (Huella o trace):</strong> El rastro o marca de posición original que deja un elemento antes de ascender.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Prueba empírica en el panel -->
+                        <div class="bg-academy-crimsonLight/30 p-3 rounded-lg border border-academy-crimson/10">
+                            <span class="text-xs font-bold text-academy-crimson block tracking-wide"><i class="fa-solid fa-calculator mr-1"></i> Prueba empírica:</span>
+                            <span class="text-xs font-mono text-academy-charcoal mt-1 block italic" id="diag-panel-proof">
+                                Llegada la noche (Pasa, tiene argumento interno tema).
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contenedor de pestaña: Batería de pruebas -->
+        <section id="tab-diagnostico" class="hidden space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <h3 class="font-serif text-3xl font-bold text-academy-charcoal">Batería de pruebas diagnósticas</h3>
+                <p class="text-sm text-academy-charcoal/70">
+                    Gira las tarjetas interactivas para comprobar cómo se comporta cada tipo de verbo frente a los seis test empíricos regulados por la gramática de la rae.
+                </p>
+            </div>
+
+            <!-- Grid de flashcards con efecto 3D flip -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tarjeta 1 -->
+                <div class="perspective-1000 h-[280px] w-full cursor-pointer" onclick="flipCard(this)">
+                    <div class="card-inner relative w-full h-full border border-academy-slate rounded-2xl shadow-sm bg-academy-paper hover:shadow-md transition-all duration-300">
+                        <!-- Cara frontal -->
+                        <div class="card-front absolute inset-0 p-6 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <span class="text-xs font-bold text-academy-crimson tracking-wide">Prueba 1</span>
+                                <h4 class="font-serif text-lg font-bold text-academy-charcoal leading-tight">Cláusula absoluta de participio</h4>
+                                <p class="text-xs text-academy-charcoal/70">Evalúa la presencia de un argumento de tipo tema con cambio de estado.</p>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-academy-charcoal/40 font-semibold">
+                                <span>Ver ejemplos</span>
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </div>
+                        </div>
+                        <!-- Cara trasera -->
+                        <div class="card-back absolute inset-0 p-6 flex flex-col justify-between bg-academy-paper rounded-2xl">
+                            <div class="space-y-3">
+                                <span class="text-xs font-bold text-academy-gold tracking-wide">Diagnóstico</span>
+                                <div class="space-y-1.5 text-xs">
+                                    <p class="text-green-800 font-semibold"><i class="fa-solid fa-circle-check mr-1 text-green-600"></i> Inacusativos eventivos: pasan</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"Llegado el tren, los viajeros salieron."</p>
+                                    <p class="text-red-800 font-semibold mt-1"><i class="fa-solid fa-circle-xmark mr-1 text-red-600"></i> Inacusativos estativos: fallan</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"*Gustada la música / *Tocado el reparto."</p>
+                                    <p class="text-red-800 font-semibold"><i class="fa-solid fa-circle-xmark mr-1 text-red-600"></i> Inergativos: fallan</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"*Llorado el alumno / *Bostezado el niño."</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] text-academy-charcoal/40 tracking-wider text-right font-semibold">Girar de nuevo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="perspective-1000 h-[280px] w-full cursor-pointer" onclick="flipCard(this)">
+                    <div class="card-inner relative w-full h-full border border-academy-slate rounded-2xl shadow-sm bg-academy-paper hover:shadow-md transition-all duration-300">
+                        <div class="card-front absolute inset-0 p-6 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <span class="text-xs font-bold text-academy-crimson tracking-wide">Prueba 2</span>
+                                <h4 class="font-serif text-lg font-bold text-academy-charcoal leading-tight">Participio adjetival (CN)</h4>
+                                <p class="text-xs text-academy-charcoal/70">Determina si el participio califica directamente al sustantivo que hereda su papel de tema.</p>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-academy-charcoal/40 font-semibold">
+                                <span>Ver ejemplos</span>
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </div>
+                        </div>
+                        <div class="card-back absolute inset-0 p-6 flex flex-col justify-between bg-academy-paper rounded-2xl">
+                            <div class="space-y-3">
+                                <span class="text-xs font-bold text-academy-gold tracking-wide">Diagnóstico</span>
+                                <div class="space-y-1.5 text-xs">
+                                    <p class="text-green-800 font-semibold"><i class="fa-solid fa-circle-check mr-1 text-green-600"></i> Inacusativos eventivos: pasan</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"El niño dormido / La hoja caída."</p>
+                                    <p class="text-red-800 font-semibold mt-1"><i class="fa-solid fa-circle-xmark mr-1 text-red-600"></i> Inacusativos estativos: fallan</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"*El socio gustado / *El asunto tocado."</p>
+                                    <p class="text-red-800 font-semibold"><i class="fa-solid fa-circle-xmark mr-1 text-red-600"></i> Inergativos: fallan</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"*El alumno llorado / *El atleta corrido."</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] text-academy-charcoal/40 tracking-wider text-right font-semibold">Girar de nuevo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="perspective-1000 h-[280px] w-full cursor-pointer" onclick="flipCard(this)">
+                    <div class="card-inner relative w-full h-full border border-academy-slate rounded-2xl shadow-sm bg-academy-paper hover:shadow-md transition-all duration-300">
+                        <div class="card-front absolute inset-0 p-6 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <span class="text-xs font-bold text-academy-crimson tracking-wide">Prueba 3</span>
+                                <h4 class="font-serif text-lg font-bold text-academy-charcoal leading-tight">Sujeto escueto posverbal</h4>
+                                <p class="text-xs text-academy-charcoal/70">Comprueba la posición interna de objeto para sustantivos incontables o no contables, o plurales sin determinante.</p>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-academy-charcoal/40 font-semibold">
+                                <span>Ver ejemplos</span>
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </div>
+                        </div>
+                        <div class="card-back absolute inset-0 p-6 flex flex-col justify-between bg-academy-paper rounded-2xl">
+                            <div class="space-y-3">
+                                <span class="text-xs font-bold text-academy-gold tracking-wide">Diagnóstico</span>
+                                <div class="space-y-1.5 text-xs">
+                                    <p class="text-green-800 font-semibold"><i class="fa-solid fa-circle-check mr-1 text-green-600"></i> Inacusativos existenciales: pasan</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"Falta dinero / Caben dudas / Entra frío."</p>
+                                    <p class="text-red-800 font-semibold mt-1"><i class="fa-solid fa-circle-xmark mr-1 text-red-600"></i> Inacusativos de afección: fallan</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"*Me gusta frío / *Me gustan macarrones."</p>
+                                    <p class="text-red-800 font-semibold"><i class="fa-solid fa-circle-xmark mr-1 text-red-600"></i> Inergativos: fallan</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"*Trabaja gente / *Corren niños."</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] text-academy-charcoal/40 tracking-wider text-right font-semibold">Girar de nuevo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="perspective-1000 h-[280px] w-full cursor-pointer" onclick="flipCard(this)">
+                    <div class="card-inner relative w-full h-full border border-academy-slate rounded-2xl shadow-sm bg-academy-paper hover:shadow-md transition-all duration-300">
+                        <div class="card-front absolute inset-0 p-6 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <span class="text-xs font-bold text-academy-crimson tracking-wide">Prueba 4</span>
+                                <h4 class="font-serif text-lg font-bold text-academy-charcoal leading-tight">Sufijo agentivo -dor / -tor</h4>
+                                <p class="text-xs text-academy-charcoal/70">Mide la capacidad del único argumento para ser el origen o agente voluntario de la acción.</p>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-academy-charcoal/40 font-semibold">
+                                <span>Ver ejemplos</span>
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </div>
+                        </div>
+                        <div class="card-back absolute inset-0 p-6 flex flex-col justify-between bg-academy-paper rounded-2xl">
+                            <div class="space-y-3">
+                                <span class="text-xs font-bold text-academy-gold tracking-wide">Diagnóstico</span>
+                                <div class="space-y-1.5 text-xs">
+                                    <p class="text-red-800 font-semibold"><i class="fa-solid fa-circle-xmark mr-1 text-red-600"></i> Inacusativos (todos): fallan</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"*Moridor / *Nacedor / *Gustador."</p>
+                                    <p class="text-orange-800 font-medium text-[11px] ml-4 bg-orange-50 p-1.5 rounded border border-orange-100">
+                                        Nota crítica: Los verbos de estado (como gustar) no pasan ninguna prueba y las bloquean por completo.
+                                    </p>
+                                    <p class="text-green-800 font-semibold mt-1"><i class="fa-solid fa-circle-check mr-1 text-green-600"></i> Inergativos: pasan</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"Trabajador / Corredor / Hablador."</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] text-academy-charcoal/40 tracking-wider text-right font-semibold">Girar de nuevo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5 -->
+                <div class="perspective-1000 h-[280px] w-full cursor-pointer" onclick="flipCard(this)">
+                    <div class="card-inner relative w-full h-full border border-academy-slate rounded-2xl shadow-sm bg-academy-paper hover:shadow-md transition-all duration-300">
+                        <div class="card-front absolute inset-0 p-6 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <span class="text-xs font-bold text-academy-crimson tracking-wide">Prueba 5</span>
+                                <h4 class="font-serif text-lg font-bold text-academy-charcoal leading-tight">Modificadores de grado (muy)</h4>
+                                <p class="text-xs text-academy-charcoal/70">Evalúa la conversión del participio en un adjetivo de estado calificativo real.</p>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-academy-charcoal/40 font-semibold">
+                                <span>Ver ejemplos</span>
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </div>
+                        </div>
+                        <div class="card-back absolute inset-0 p-6 flex flex-col justify-between bg-academy-paper rounded-2xl">
+                            <div class="space-y-3">
+                                <span class="text-xs font-bold text-academy-gold tracking-wide">Diagnóstico</span>
+                                <div class="space-y-1.5 text-xs">
+                                    <p class="text-green-800 font-semibold"><i class="fa-solid fa-circle-check mr-1 text-green-600"></i> Inacusativos eventivos: pasan</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"El niño está muy dormido / completamente florecido."</p>
+                                    <p class="text-red-800 font-semibold mt-1"><i class="fa-solid fa-circle-xmark mr-1 text-red-600"></i> Inergativos: fallan por completo</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"*El alumno está muy llorado / muy corrido."</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] text-academy-charcoal/40 tracking-wider text-right font-semibold">Girar de nuevo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 6 -->
+                <div class="perspective-1000 h-[280px] w-full cursor-pointer" onclick="flipCard(this)">
+                    <div class="card-inner relative w-full h-full border border-academy-slate rounded-2xl shadow-sm bg-academy-paper hover:shadow-md transition-all duration-300">
+                        <div class="card-front absolute inset-0 p-6 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <span class="text-xs font-bold text-academy-crimson tracking-wide">Prueba 6</span>
+                                <h4 class="font-serif text-lg font-bold text-academy-charcoal leading-tight">Dativo aspectual (se)</h4>
+                                <p class="text-xs text-academy-charcoal/70">Comprueba si la acción admite ser delimitada o intensificada por el pronombre aspectual.</p>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-academy-charcoal/40 font-semibold">
+                                <span>Ver ejemplos</span>
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </div>
+                        </div>
+                        <div class="card-back absolute inset-0 p-6 flex flex-col justify-between bg-academy-paper rounded-2xl">
+                            <div class="space-y-3">
+                                <span class="text-xs font-bold text-academy-gold tracking-wide">Diagnóstico</span>
+                                <div class="space-y-1.5 text-xs">
+                                    <p class="text-green-800 font-semibold"><i class="fa-solid fa-circle-check mr-1 text-green-600"></i> Inacusativos (muchos): pasan</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"Se cayó de la mesa / Se durmió enseguida."</p>
+                                    <p class="text-red-800 font-semibold mt-1"><i class="fa-solid fa-circle-xmark mr-1 text-red-600"></i> Inergativos: bloqueado</p>
+                                    <p class="text-academy-charcoal/60 italic ml-4">"*Se sonrió una sonrisa (incorrecto sin complemento directo explícito)."</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] text-academy-charcoal/40 tracking-wider text-right font-semibold">Girar de nuevo</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contenedor de pestaña: Laboratorio de práctica -->
+        <section id="tab-practica" class="hidden space-y-12">
+            
+            <!-- Sección 1: Workbench de pares mínimos -->
+            <div class="bg-academy-paper rounded-2xl border border-academy-slate p-6 sm:p-8 shadow-sm space-y-6">
+                <div class="border-b border-academy-slate pb-4 flex items-center gap-3">
+                    <span class="p-2 bg-academy-crimson text-white rounded-lg"><i class="fa-solid fa-code-compare"></i></span>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-academy-charcoal">La mesa de los pares mínimos</h3>
+                        <p class="text-xs text-academy-charcoal/50">Descifra el porqué de la agramaticalidad pulsando en las pistas.</p>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <!-- Par mínimo 1 -->
+                    <div class="border border-academy-slate rounded-xl p-5 space-y-4">
+                        <div class="flex items-center gap-2 font-mono text-sm">
+                            <span class="w-6 h-6 rounded-full bg-academy-crimson/10 text-academy-crimson flex items-center justify-center font-bold">1</span>
+                            <span class="font-bold text-academy-charcoal">Morfología del sufijo agentivo</span>
+                        </div>
+                        <div class="bg-academy-creme p-4 rounded-lg space-y-2 border border-academy-slate/50">
+                            <p class="text-red-800 font-semibold text-sm">A) <em class="not-italic">*Llegador</em></p>
+                            <p class="text-green-800 font-semibold text-sm">B) <em class="not-italic">Patinador</em></p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="px-3 py-1.5 bg-academy-slate hover:bg-academy-slate/80 text-academy-charcoal rounded-lg text-xs font-semibold transition-all" onclick="revealClue(1)">Obtener pista</button>
+                            <button class="px-3 py-1.5 bg-academy-crimson hover:bg-academy-crimson/95 text-white rounded-lg text-xs font-semibold transition-all" onclick="revealSol(1)">Revelar científicamente</button>
+                        </div>
+                        <!-- Pista y solución dinámicas cortas -->
+                        <div id="clue-box-1" class="hidden p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900">
+                            <strong>Pista:</strong> *Llegar* es inacusativo y *patinar* es inergativo. ¿Cuál de los dos tiene un sujeto con el papel de agente?
+                        </div>
+                        <div id="sol-box-1" class="hidden p-3 bg-green-50 border border-green-200 rounded-lg text-xs text-green-900 leading-relaxed">
+                            <strong>Explicación científica:</strong> El sufijo *-dor* exige bases con argumento externo (agente). *Patinar* lo tiene (*patinador*), pero el inacusativo *llegar* solo proyecta un tema, bloqueando *\*llegador*.
+                        </div>
+                    </div>
+
+                    <!-- Par mínimo 2 -->
+                    <div class="border border-academy-slate rounded-xl p-5 space-y-4">
+                        <div class="flex items-center gap-2 font-mono text-sm">
+                            <span class="w-6 h-6 rounded-full bg-academy-crimson/10 text-academy-crimson flex items-center justify-center font-bold">2</span>
+                            <span class="font-bold text-academy-charcoal">Estructura argumental del participio</span>
+                        </div>
+                        <div class="bg-academy-creme p-4 rounded-lg space-y-2 border border-academy-slate/50">
+                            <p class="text-red-800 font-semibold text-sm">A: <em class="not-italic">*El niño bostezado.</em></p>
+                            <p class="text-green-800 font-semibold text-sm">B: <em class="not-italic">El niño dormido.</em></p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="px-3 py-1.5 bg-academy-slate hover:bg-academy-slate/80 text-academy-charcoal rounded-lg text-xs font-semibold transition-all" onclick="revealClue(2)">Obtener pista</button>
+                            <button class="px-3 py-1.5 bg-academy-crimson hover:bg-academy-crimson/95 text-white rounded-lg text-xs font-semibold transition-all" onclick="revealSol(2)">Revelar científicamente</button>
+                        </div>
+                        <div id="clue-box-2" class="hidden p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900">
+                            <strong>Pista:</strong> Uno de los verbos es inergativo (bostezar) y el otro es inacusativo (dormir). Piensa cuál tiene argumento interno.
+                        </div>
+                        <div id="sol-box-2" class="hidden p-3 bg-green-50 border border-green-200 rounded-lg text-xs text-green-900 leading-relaxed">
+                            <strong>Explicación científica:</strong> El participio adjetival exige heredar un argumento interno (tema) que acumule un estado final o resultativo. *Dormir* es un verbo inacusativo; el niño es el tema que experimenta el estado de estar *dormido*. Por el contrario, *bostezar* es un verbo inergativo que solo tiene argumento externo (agente). Al no haber argumento interno, el participio adjetival *\*bostezado* es gramaticalmente imposible.
+                        </div>
+                    </div>
+
+                    <!-- Par mínimo 3 -->
+                    <div class="border border-academy-slate rounded-xl p-5 space-y-4">
+                        <div class="flex items-center gap-2 font-mono text-sm">
+                            <span class="w-6 h-6 rounded-full bg-academy-crimson/10 text-academy-crimson flex items-center justify-center font-bold">3</span>
+                            <span class="font-bold text-academy-charcoal">Sujetos escuetos posverbales</span>
+                        </div>
+                        <div class="bg-academy-creme p-4 rounded-lg space-y-2 border border-academy-slate/50">
+                            <p class="text-red-800 font-semibold text-sm">A: <em class="not-italic">*Entra niño por la ventana.</em></p>
+                            <p class="text-green-800 font-semibold text-sm">B: <em class="not-italic">Entra frío por la ventana.</em></p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="px-3 py-1.5 bg-academy-slate hover:bg-academy-slate/80 text-academy-charcoal rounded-lg text-xs font-semibold transition-all" onclick="revealClue(3)">Obtener pista</button>
+                            <button class="px-3 py-1.5 bg-academy-crimson hover:bg-academy-crimson/95 text-white rounded-lg text-xs font-semibold transition-all" onclick="revealSol(3)">Revelar científicamente</button>
+                        </div>
+                        <div id="clue-box-3" class="hidden p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900">
+                            <strong>Pista:</strong> Considera las clases semánticas de los sustantivos: *niño* (contable singular) frente a *frío* (sustantivo incontable o no contable).
+                        </div>
+                        <div id="sol-box-3" class="hidden p-3 bg-green-50 border border-green-200 rounded-lg text-xs text-green-900 leading-relaxed">
+                            <strong>Explicación científica:</strong> El verbo *entrar* es inacusativo y admite sujetos escuetos posverbales, pero con una restricción: el sustantivo incontable o no contable (*frío*) puede ir libre o "desnudo" porque posee una lectura existencial. Sin embargo, los nombres contables singulares (*niño*) tienen prohibido aparecer escuetos en español; exigen siempre determinante (*"Entra un niño"*).
+                        </div>
+                    </div>
+
+                    <!-- Par mínimo 4 -->
+                    <div class="border border-academy-slate rounded-xl p-5 space-y-4">
+                        <div class="flex items-center gap-2 font-mono text-sm">
+                            <span class="w-6 h-6 rounded-full bg-academy-crimson/10 text-academy-crimson flex items-center justify-center font-bold">4</span>
+                            <span class="font-bold text-academy-charcoal">Asimetría de los estativos</span>
+                        </div>
+                        <div class="bg-academy-creme p-4 rounded-lg space-y-2 border border-academy-slate/50">
+                            <p class="text-red-800 font-semibold text-sm">A: <em class="not-italic">*Me gustan macarrones.</em></p>
+                            <p class="text-green-800 font-semibold text-sm">B: <em class="not-italic">Me faltan macarrones.</em></p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="px-3 py-1.5 bg-academy-slate hover:bg-academy-slate/80 text-academy-charcoal rounded-lg text-xs font-semibold transition-all" onclick="revealClue(4)">Obtener pista</button>
+                            <button class="px-3 py-1.5 bg-academy-crimson hover:bg-academy-crimson/95 text-white rounded-lg text-xs font-semibold transition-all" onclick="revealSol(4)">Revelar científicamente</button>
+                        </div>
+                        <div id="clue-box-4" class="hidden p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900">
+                            <strong>Pista:</strong> Uno de los verbos es de afección psíquica (gustar) y el otro es relacional de medida/suficiencia (faltar).
+                        </div>
+                        <div id="sol-box-4" class="hidden p-3 bg-green-50 border border-green-200 rounded-lg text-xs text-green-900 leading-relaxed">
+                            <strong>Explicación científica:</strong> Aunque ambos son inacusativos de estado, *faltar* (relacional) tiene una lectura existencial de cantidad que admite nombres escuetos en plural (*"Faltan macarrones"*). Sin embargo, *gustar* (de afección psíquica) exige una lectura genérica del sujeto, es decir, calificar a la categoría entera. En español, los sujetos genéricos exigen obligatoriamente ir determinados (*"Me gustan **los** macarrones"*).
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección 2: Ejercicio de análisis inverso -->
+            <div class="bg-academy-paper rounded-2xl border border-academy-slate p-6 sm:p-8 shadow-sm space-y-6">
+                <div class="border-b border-academy-slate pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2 bg-academy-crimson text-white rounded-lg"><i class="fa-solid fa-rotate"></i></span>
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-academy-charcoal">Desafío de análisis inverso</h3>
+                            <p class="text-xs text-academy-charcoal/50">Crea secuencias sintácticas respetando todas las etiquetas requeridas.</p>
+                        </div>
+                    </div>
+                    <!-- Score counter -->
+                    <div class="bg-academy-slate/50 px-3.5 py-1.5 rounded-lg border border-academy-slate flex items-center gap-2">
+                        <span class="text-xs font-bold text-academy-charcoal/60">Puntuación:</span>
+                        <span id="score-counter" class="font-mono font-bold text-academy-crimson">0 / 3</span>
+                    </div>
+                </div>
+
+                <!-- Contenedor del desafío activo -->
+                <div id="reverse-challenge-container" class="space-y-6">
+                    <!-- Desafío 1 -->
+                    <div id="challenge-card-1" class="space-y-4">
+                        <div class="flex justify-between items-center bg-academy-creme/60 p-3 rounded-lg border border-academy-slate/80">
+                            <span class="text-xs font-bold text-academy-crimson tracking-wide"><i class="fa-solid fa-tags mr-1"></i> Desafío 1 de 3</span>
+                            <span class="text-xs text-academy-charcoal/60">Etiquetas obligatorias</span>
+                        </div>
+                        <p class="text-sm font-semibold text-academy-charcoal">
+                            Selecciona la secuencia que respete estrictamente la siguiente plantilla: <br>
+                            <span class="font-mono bg-academy-slate/30 text-xs px-2 py-1 rounded inline-block mt-2 text-academy-crimson">
+                                [Verbo inacusativo estativo de asignación] + [CI de experimentador] + [Sujeto oracional]
+                            </span>
+                        </p>
+                        
+                        <!-- Opciones -->
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-3 border border-academy-slate rounded-xl hover:bg-academy-creme/30 transition-all cursor-pointer">
+                                <input type="radio" name="opt-challenge-1" value="A" class="accent-academy-crimson">
+                                <span class="text-xs">A) <em>A la niña le cansa estudiar tanto cada tarde en la biblioteca.</em></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-academy-slate rounded-xl hover:bg-academy-creme/30 transition-all cursor-pointer">
+                                <input type="radio" name="opt-challenge-1" value="B" class="accent-academy-crimson">
+                                <span class="text-xs">B) <em>A la niña le toca madrugar cada día para ir al instituto.</em></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-academy-slate rounded-xl hover:bg-academy-creme/30 transition-all cursor-pointer">
+                                <input type="radio" name="opt-challenge-1" value="C" class="accent-academy-crimson">
+                                <span class="text-xs">C) <em>El jinete corre el caballo por la pista de atletismo.</em></span>
+                            </label>
+                        </div>
+                        <button class="px-5 py-2 bg-academy-crimson text-white rounded-lg text-xs font-bold transition-all hover:bg-academy-crimson/95" onclick="checkChallenge(1, 'B')">Enviar respuesta</button>
+                        <div id="feedback-1" class="hidden p-3 rounded-lg text-xs leading-relaxed"></div>
+                    </div>
+
+                    <!-- Desafío 2 (Oculto al inicio) -->
+                    <div id="challenge-card-2" class="hidden space-y-4">
+                        <div class="flex justify-between items-center bg-academy-creme/60 p-3 rounded-lg border border-academy-slate/80">
+                            <span class="text-xs font-bold text-academy-crimson tracking-wide"><i class="fa-solid fa-tags mr-1"></i> Desafío 2 de 3</span>
+                            <span class="text-xs text-academy-charcoal/60">Etiquetas obligatorias</span>
+                        </div>
+                        <p class="text-sm font-semibold text-academy-charcoal">
+                            Selecciona la secuencia que respete estrictamente la siguiente plantilla: <br>
+                            <span class="font-mono bg-academy-slate/30 text-xs px-2 py-1 rounded inline-block mt-2 text-academy-crimson">
+                                [Verbo inergativo] + [Transitivización por vía de objeto cognado modificado]
+                            </span>
+                        </p>
+                        
+                        <!-- Opciones -->
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-3 border border-academy-slate rounded-xl hover:bg-academy-creme/30 transition-all cursor-pointer">
+                                <input type="radio" name="opt-challenge-2" value="A" class="accent-academy-crimson">
+                                <span class="text-xs">A) <em>Paco corrió los cien metros lisos en la final de las olimpiadas.</em></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-academy-slate rounded-xl hover:bg-academy-creme/30 transition-all cursor-pointer">
+                                <input type="radio" name="opt-challenge-2" value="B" class="accent-academy-crimson">
+                                <span class="text-xs">B) <em>El viudo lloró desconsoladamente por la pérdida de su amada esposa.</em></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-academy-slate rounded-xl hover:bg-academy-creme/30 transition-all cursor-pointer">
+                                <input type="radio" name="opt-challenge-2" value="C" class="accent-academy-crimson">
+                                <span class="text-xs">C) <em>Los abuelos vivieron una vida plena y llena de felicidad en su pueblo natal.</em></span>
+                            </label>
+                        </div>
+                        <button class="px-5 py-2 bg-academy-crimson text-white rounded-lg text-xs font-bold transition-all hover:bg-academy-crimson/95" onclick="checkChallenge(2, 'C')">Enviar respuesta</button>
+                        <div id="feedback-2" class="hidden p-3 rounded-lg text-xs leading-relaxed"></div>
+                    </div>
+
+                    <!-- Desafío 3 (Oculto al inicio) -->
+                    <div id="challenge-card-3" class="hidden space-y-4">
+                        <div class="flex justify-between items-center bg-academy-creme/60 p-3 rounded-lg border border-academy-slate/80">
+                            <span class="text-xs font-bold text-academy-crimson tracking-wide"><i class="fa-solid fa-tags mr-1"></i> Desafío 3 de 3</span>
+                            <span class="text-xs text-academy-charcoal/60">Etiquetas obligatorias</span>
+                        </div>
+                        <p class="text-sm font-semibold text-academy-charcoal">
+                            Selecciona la secuencia que respete estrictamente la siguiente plantilla: <br>
+                            <span class="font-mono bg-academy-slate/30 text-xs px-2 py-1 rounded inline-block mt-2 text-academy-crimson">
+                                [Sujeto tema] + [Dativo aspectual "Se"] + [Verbo inacusativo de cambio] + [CC de tiempo]
+                            </span>
+                        </p>
+                        
+                        <!-- Opciones -->
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-3 border border-academy-slate rounded-xl hover:bg-academy-creme/30 transition-all cursor-pointer">
+                                <input type="radio" name="opt-challenge-3" value="A" class="accent-academy-crimson">
+                                <span class="text-xs">A) <em>El niño se durmió enseguida en cuanto su madre lo dejó en la cuna.</em></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-academy-slate rounded-xl hover:bg-academy-creme/30 transition-all cursor-pointer">
+                                <input type="radio" name="opt-challenge-3" value="B" class="accent-academy-crimson">
+                                <span class="text-xs">B) <em>Se comió una manzana roja con mucha prisa antes de salir.</em></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 border border-academy-slate rounded-xl hover:bg-academy-creme/30 transition-all cursor-pointer">
+                                <input type="radio" name="opt-challenge-3" value="C" class="accent-academy-crimson">
+                                <span class="text-xs">C) <em>Se necesita una ley regulando los horarios del sector comercial.</em></span>
+                            </label>
+                        </div>
+                        <button class="px-5 py-2 bg-academy-crimson text-white rounded-lg text-xs font-bold transition-all hover:bg-academy-crimson/95" onclick="checkChallenge(3, 'A')">Enviar respuesta</button>
+                        <div id="feedback-3" class="hidden p-3 rounded-lg text-xs leading-relaxed"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-academy-charcoal text-academy-slate border-t border-academy-slate/10 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-serif font-bold text-lg text-academy-paper">La intransitividad bajo el microscopio</p>
+                <p class="text-xs text-academy-slate/40 mt-1">Sintaxis científica aplicada al aula de bachillerato.</p>
+            </div>
+            <div class="text-xs text-academy-slate/50">
+                <p>© 2026. Todos los derechos reservados.</p>
+                <p class="mt-0.5">Diseñado con rigor académico basado en la ngle (rae).</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script de interactividad -->
+    <script>
+        // Cambiar pestañas principales de forma fluida y consistente
+        function switchMainTab(tabName) {
+            const tabs = ['teoria', 'esquema', 'diagnostico', 'practica'];
+            tabs.forEach(t => {
+                document.getElementById('tab-' + t).classList.add('hidden');
+                document.getElementById('nav-' + t).classList.remove('bg-academy-paper', 'text-academy-crimson', 'shadow-sm');
+                document.getElementById('nav-' + t).classList.add('text-academy-charcoal/70');
+            });
+
+            // Activar
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+            document.getElementById('nav-' + tabName).classList.add('bg-academy-paper', 'text-academy-crimson', 'shadow-sm');
+            document.getElementById('nav-' + tabName).classList.remove('text-academy-charcoal/70');
+
+            // Cargar diagramas si es necesario
+            if (tabName === 'esquema') {
+                switchDiagram('inacusativo');
+            }
+
+            // Desplazar al contenedor para mejor feedback visual
+            document.getElementById('tab-' + tabName).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Acordeón de transitivización
+        function toggleTransitivization(num) {
+            const desc = document.getElementById('trans-desc-' + num);
+            const arrow = document.getElementById('trans-arrow-' + num);
+            if (desc.classList.contains('hidden')) {
+                desc.classList.remove('hidden');
+                arrow.classList.add('rotate-180');
+            } else {
+                desc.classList.add('hidden');
+                arrow.classList.remove('rotate-180');
+            }
+        }
+
+        // Girar flashcards en 3D
+        function flipCard(cardWrapper) {
+            const cardInner = cardWrapper.querySelector('.card-inner');
+            cardInner.classList.toggle('card-flipped');
+        }
+
+        // Pistas y soluciones en pares mínimos
+        function revealClue(num) {
+            const box = document.getElementById('clue-box-' + num);
+            box.classList.toggle('hidden');
+        }
+
+        function revealSol(num) {
+            const box = document.getElementById('sol-box-' + num);
+            box.classList.toggle('hidden');
+        }
+
+        // Diagramas SVG dinámicos de estructura profunda (Formato vertical con línea discontinua corregida)
+        function switchDiagram(type) {
+            const container = document.getElementById('diagram-svg-container');
+            const buttonInac = document.getElementById('btn-diag-inacusativo');
+            const buttonIner = document.getElementById('btn-diag-inergativo');
+
+            // Reiniciar clases de botones
+            buttonInac.className = "px-5 py-2.5 bg-academy-slate text-academy-charcoal hover:bg-academy-slate/80 font-semibold rounded-xl text-sm transition-all duration-200 flex items-center gap-2";
+            buttonIner.className = "px-5 py-2.5 bg-academy-slate text-academy-charcoal hover:bg-academy-slate/80 font-semibold rounded-xl text-sm transition-all duration-200 flex items-center gap-2";
+
+            if (type === 'inacusativo') {
+                buttonInac.className = "px-5 py-2.5 bg-academy-crimson text-white font-semibold rounded-xl text-sm transition-all duration-200 flex items-center gap-2 shadow-md shadow-academy-crimson/10";
+                
+                // SVG Inacusativo
+                container.innerHTML = `
+                    <svg viewBox="0 0 500 350" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Fondo -->
+                        <rect width="500" height="350" rx="12" fill="#FAF6F0" stroke="#E6DEC1" stroke-width="2"/>
+                        
+                        <!-- Árbol sintáctico de "Entrar frío" -->
+                        <text x="250" y="30" font-family="'Playfair Display', serif" font-weight="bold" font-size="16" fill="#8C2D19" text-anchor="middle">Inacusativo (estructura profunda)</text>
+                        
+                        <!-- SF (Sintagma de Flexión / Oración) -->
+                        <text x="250" y="70" font-family="'Fira Code', monospace" font-size="14" fill="#2C2520" text-anchor="middle">SF (Sintagma de Flexión / Oración)</text>
+                        <line x1="220" y1="80" x2="130" y2="130" stroke="#8C2D19" stroke-width="1.5" stroke-dasharray="4"/>
+                        <line x1="280" y1="80" x2="370" y2="130" stroke="#2C2520" stroke-width="1.5"/>
+                        
+                        <!-- Sujeto Sintáctico (Vacío al inicio, el argumento asciende aquí) -->
+                        <text x="130" y="150" font-family="'Fira Code', monospace" font-size="12" fill="#8C2D19" text-anchor="middle">Sujeto (Tema / Estímulo)</text>
+                        <text x="130" y="170" font-family="sans-serif" font-size="11" fill="#607264" text-anchor="middle">[frío]... s.n. [frío]ᵢ</text>
+                        
+                        <!-- SV (Sintagma Verbal / Predicado) -->
+                        <text x="370" y="150" font-family="'Fira Code', monospace" font-size="14" fill="#2C2520" text-anchor="middle">SV (Sintagma Verbal)</text>
+                        <line x1="350" y1="160" x2="300" y2="210" stroke="#2C2520" stroke-width="1.5"/>
+                        <line x1="390" y1="160" x2="440" y2="210" stroke="#2C2520" stroke-width="1.5"/>
+                        
+                        <!-- V (Núcleo) -->
+                        <text x="300" y="230" font-family="'Fira Code', monospace" font-size="14" fill="#2C2520" text-anchor="middle">V (Núcleo)</text>
+                        <text x="300" y="250" font-family="sans-serif" font-size="12" font-style="italic" fill="#8C2D19" text-anchor="middle">entra</text>
+                        
+                        <!-- Objeto (Origen del argumento Tema) -->
+                        <text x="440" y="230" font-family="'Fira Code', monospace" font-size="14" fill="#8C2D19" text-anchor="middle">Objeto (Tema / Estímulo)</text>
+                        <text x="440" y="250" font-family="sans-serif" font-size="12" font-style="italic" fill="#2C2520" text-anchor="middle">tᵢ (frío)</text>
+                        
+                        <!-- Flecha de ascenso del sujeto -->
+                        <path d="M 440 210 C 440 130, 250 110, 140 135" fill="none" stroke="#8C2D19" stroke-width="2" marker-end="url(#arrow)"/>
+                        
+                        <defs>
+                            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#8C2D19"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                `;
+                
+                // Actualizar panel
+                document.getElementById('diag-panel-badge').innerText = "Inacusativo (interno)";
+                document.getElementById('diag-panel-title').innerText = "Estructura inacusativa";
+                document.getElementById('diag-panel-text').innerText = "El verbo inacusativo (ej. 'morir', 'entrar' o 'gustar') carece de un sujeto agente de forma original. Su único argumento se genera dentro del sintagma verbal (SV) en la posición de objeto directo (Tema o Estímulo). Al no poder recibir caso acusativo en esa posición por la intransitividad, asciende al sintagma de flexión (SF) para actuar como sujeto de la oración, recibir caso nominativo y concordar con el verbo.";
+                document.getElementById('diag-panel-proof').innerHTML = "Llegada la noche (Pasa, el argumento interno tema permite construir la cláusula absoluta).";
+
+            } else {
+                buttonIner.className = "px-5 py-2.5 bg-academy-crimson text-white font-semibold rounded-xl text-sm transition-all duration-200 flex items-center gap-2 shadow-md shadow-academy-crimson/10";
+                
+                // SVG Inergativo con la línea discontinua de "sin objeto" y conjunto vacío
+                container.innerHTML = `
+                    <svg viewBox="0 0 500 350" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="500" height="350" rx="12" fill="#FAF6F0" stroke="#E6DEC1" stroke-width="2"/>
+                        <text x="250" y="30" font-family="'Playfair Display', serif" font-weight="bold" font-size="16" fill="#8C2D19" text-anchor="middle">Inergativo (estructura profunda)</text>
+                        
+                        <!-- SF -->
+                        <text x="250" y="70" font-family="'Fira Code', monospace" font-size="14" fill="#2C2520" text-anchor="middle">SF (Sintagma de Flexión / Oración)</text>
+                        <line x1="220" y1="80" x2="130" y2="130" stroke="#2C2520" stroke-width="1.5"/>
+                        <line x1="280" y1="80" x2="370" y2="130" stroke="#2C2520" stroke-width="1.5"/>
+                        
+                        <!-- Sujeto Agente generado fuera -->
+                        <text x="130" y="150" font-family="'Fira Code', monospace" font-size="14" fill="#8C2D19" text-anchor="middle">Sujeto (Agente / Exper.)</text>
+                        <text x="130" y="170" font-family="sans-serif" font-size="12" font-style="italic" fill="#2C2520" text-anchor="middle">El niño</text>
+                        
+                        <!-- SV -->
+                        <text x="370" y="150" font-family="'Fira Code', monospace" font-size="14" fill="#2C2520" text-anchor="middle">SV (Sintagma Verbal)</text>
+                        <line x1="350" y1="160" x2="300" y2="210" stroke="#2C2520" stroke-width="1.5"/>
+                        <line x1="390" y1="160" x2="440" y2="210" stroke="#8C2D19" stroke-width="1.5" stroke-dasharray="4"/>
+                        
+                        <!-- V (Núcleo) -->
+                        <text x="300" y="230" font-family="'Fira Code', monospace" font-size="14" fill="#2C2520" text-anchor="middle">V (intransitivo)</text>
+                        <text x="300" y="250" font-family="sans-serif" font-size="12" font-style="italic" fill="#8C2D19" text-anchor="middle">llora / bosteza</text>
+                        
+                        <!-- Nota: Ausencia de Objeto Directo en línea discontinua con conjunto vacío Ø -->
+                        <text x="440" y="230" font-family="'Fira Code', monospace" font-size="14" fill="#8C2D19" text-anchor="middle">Ø (sin objeto)</text>
+                        <text x="440" y="250" font-family="sans-serif" font-size="11" fill="#8C2D19" text-anchor="middle">[Vacío]</text>
+                    </svg>
+                `;
+
+                // Actualizar panel
+                document.getElementById('diag-panel-badge').innerText = "Inergativo (externo)";
+                document.getElementById('diag-panel-title').innerText = "Estructura inergativa";
+                document.getElementById('diag-panel-text').innerText = "El verbo inergativo (ej. 'bostezar' o 'trabajar') proyecta su único argumento directamente en la posición de sujeto (Agente o Experimentador) en el sintagma de flexión (SF) de la estructura profunda. El interior de su sintagma verbal (SV) está vacío (Ø), sin un objeto o argumento tema o estímulo que reciba un cambio de estado.";
+                document.getElementById('diag-panel-proof').innerHTML = "*El niño bostezado (Falla, la ausencia de argumento interno en el SV impide construir el participio adjetival).";
+            }
+        }
+
+        // Estado del desafío de análisis inverso
+        let userScore = 0;
+
+        function checkChallenge(challengeNum, correctOpt) {
+            const radioName = 'opt-challenge-' + challengeNum;
+            const selectedOpt = document.querySelector(`input[name="${radioName}"]:checked`);
+            const feedback = document.getElementById('feedback-' + challengeNum);
+
+            if (!selectedOpt) {
+                feedback.className = "p-3 bg-amber-100 text-amber-900 rounded-lg text-xs leading-relaxed mt-3 block";
+                feedback.innerHTML = "<strong>Atención:</strong> Por favor, selecciona una opción antes de enviar.";
+                return;
+            }
+
+            const isCorrect = selectedOpt.value === correctOpt;
+
+            if (isCorrect) {
+                userScore++;
+                document.getElementById('score-counter').innerText = userScore + " / 3";
+                feedback.className = "p-3 bg-green-100 text-green-900 rounded-lg text-xs leading-relaxed mt-3 block";
+                
+                if (challengeNum === 1) {
+                    feedback.innerHTML = "<strong>¡Correcto!</strong> La secuencia <em>'A la niña le toca madrugar cada día...'</em> cumple perfectamente con todas las restricciones. El sujeto es la oración de infinitivo (<em>madrugar cada día</em>), el verbo es inacusativo estativo de asignación (<em>tocar</em>) y posee un CI experiencial (<em>le</em>). <button class='ml-4 px-2 py-1 bg-green-800 text-white rounded font-bold' onclick='nextChallenge(2)'>Ir al desafío 2</button>";
+                } else if (challengeNum === 2) {
+                    feedback.innerHTML = "<strong>¡Excelente!</strong> La secuencia <em>'Los abuelos vivieron una vida plena...'</em> es el prototipo de transitivización por objeto cognado. El sustantivo <em>vida</em> repite la raíz de <em>vivir</em> y está modificado por el adjetivo <em>plena</em>, actuando como un CD de pleno derecho. <button class='ml-4 px-2 py-1 bg-green-800 text-white rounded font-bold' onclick='nextChallenge(3)'>Ir al desafío 3</button>";
+                } else {
+                    feedback.innerHTML = "<strong>¡Brillante! Completaste el reto de análisis inverso.</strong> <em>'El niño se durmió enseguida...'</em> cumple con todas las marcas. El sujeto es el tema (<em>el niño</em>), el verbo es inacusativo de cambio (<em>dormir</em>) reforzado por el pronombre aspectual opcional (<em>se</em>) y delimitado por un circunstancial de tiempo (<em>enseguida</em>).";
+                }
+            } else {
+                feedback.className = "p-3 bg-red-100 text-red-900 rounded-lg text-xs leading-relaxed mt-3 block";
+                feedback.innerHTML = "<strong>Incorrecto:</strong> Esa opción no cumple con todas las restricciones sintácticas solicitadas. Revisa las categorías gramaticales e inténtalo de nuevo.";
+            }
+        }
+
+        function nextChallenge(challengeNum) {
+            // Ocultar todos
+            document.getElementById('challenge-card-1').classList.add('hidden');
+            document.getElementById('challenge-card-2').classList.add('hidden');
+            document.getElementById('challenge-card-3').classList.add('hidden');
+
+            // Mostrar activo
+            document.getElementById('challenge-card-' + challengeNum).classList.remove('hidden');
+        }
+
+        // Cargar por defecto
+        window.onload = function() {
+            switchMainTab('teoria');
+        };
+    </script>
+</body>
+</html>
